@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak | YourName</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e3a5f;
+            min-height: 100vh;
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Profile Section */
+        .profile {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #f97316;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .profile h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #f97316;
+        }
+
+        .profile .tagline {
+            color: #94a3b8;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .profile .bio {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Contact Buttons */
+        .contact-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .btn-telegram {
+            background: #0088cc;
+            color: #fff;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: #fff;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: #15304d;
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .form-section h2 {
+            font-size: 20px;
+            margin-bottom: 24px;
+            text-align: center;
+            color: #f97316;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background: #1e3a5f;
+            border: 1px solid #2d4a6f;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #f97316;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #1e3a5f;
+            color: #fff;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: #f97316;
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            z-index: 1000;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: #22c55e;
+            color: #fff;
+        }
+
+        .notification.error {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .notification {
+                left: 20px;
+                right: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Section -->
+        <section class="profile">
+            <!-- <div class="avatar">👤</div> -->
+            <h1>Noel Ericson Rapael Sipayung</h1>
+            <p class="tagline"></p>
+            <p class="bio">
+                Saya adalah seseorang yang suka membuat sebuah produk. Saya membuat produk yang dapat membantu permasalahan saya dan permasalahan orang lain.
+            </p>
+        </section>
+
+        <!-- Contact Buttons -->
+        <div class="contact-buttons">
+            <a href="https://t.me/boysnamee" target="_blank" class="btn btn-telegram">
+                Telegram
+            </a>
+            <a href="https://wa.me/6282165334792" target="_blank" class="btn btn-whatsapp">
+                WhatsApp
+            </a>
+        </div>
+
+        <!-- Email Form -->
+        <section class="form-section">
+            <h2>Kirim Email</h2>
+            <!-- Ganti YOUR_EMAIL dengan email kamu -->
+            <form action="https://formsubmit.co/ajax/noelsipayung45@gmail.com" method="POST">
+                <!-- FormSubmit Configuration -->
+                <input type="hidden" name="_subject" id="emailSubject">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="namaLengkap">Nama Lengkap</label>
+                        <input type="text" id="namaLengkap" name="Nama Lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="namaPanggilan">Nama Panggilan</label>
+                        <input type="text" id="namaPanggilan" name="Nama Panggilan" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="panggilan">Panggilan</label>
+                        <select id="panggilan" name="Panggilan" required>
+                            <option value="">Pilih...</option>
+                            <option value="Pak">Pak</option>
+                            <option value="Bu">Bu</option>
+                            <option value="Mas">Mas</option>
+                            <option value="Mba">Mba</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="perusahaan">Perusahaan</label>
+                        <input type="text" id="perusahaan" name="Perusahaan">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="jabatan">Jabatan</label>
+                    <input type="text" id="jabatan" name="Jabatan">
+                </div>
+
+                <div class="form-group">
+                    <label for="judul">Judul</label>
+                    <input type="text" id="judul" name="Judul" required oninput="document.getElementById('emailSubject').value = this.value">
+                </div>
+
+                <div class="form-group">
+                    <label for="isi">Isi Pesan</label>
+                    <textarea id="isi" name="Isi Pesan" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Kirim Email</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        const form = document.querySelector('form');
+        const notification = document.getElementById('notification');
+        const submitBtn = document.querySelector('.btn-submit');
+
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = 'notification ' + type + ' show';
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Update subject
+            document.getElementById('emailSubject').value = document.getElementById('judul').value;
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengirim...';
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    showNotification('Email berhasil dikirim!', 'success');
+                    form.reset();
+                } else {
+                    showNotification('Gagal mengirim email. Coba lagi.', 'error');
+                }
+            } catch (error) {
+                showNotification('Gagal mengirim email. Coba lagi.', 'error');
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Kirim Email';
+        });
+    </script>
+</body>
+</html>
